@@ -63,7 +63,7 @@ const SheetColumnIndexes =  {
     ORIGINAL: 0,
     PROVISIONAL: 1, // if no provisional column in your sheet, set the same number as TRANSLATION
     TRANSLATION: 2,
-    MEMO: 7
+    MEMO: 8
   },
 };
 
