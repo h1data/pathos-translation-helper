@@ -4,11 +4,9 @@
   "description": "Pathos Translation Helper",
   "main": "Code.js",
   "dependencies": {
-    "@types/google-apps-script": "^1.0.28"
+    "@types/google-apps-script": "^1.0.100"
   },
-  "devDependencies": {},
-  "scripts": {
-  },
+  "scripts": {},
   "keywords": [],
   "author": "",
   "license": "ISC"

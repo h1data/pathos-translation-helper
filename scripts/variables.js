@@ -1,5 +1,5 @@
 /** the target language for translation */
-const LANGUAGE = PropertiesService.getScriptProperties().getProperty('LOCALE');
+const LANGUAGE = PropertiesService.getScriptProperties().getProperty('LANGUAGE');
 
 /** file name for [your language].Dictionary */
 const FILE_NAME_DICTIONARY = `${LANGUAGE}.Dictionary`;
