@@ -1,5 +1,5 @@
 /** the target language for translation */
-const LANGUAGE = PropertiesService.getScriptProperties().getProperty('LANGUAGE');
+const LANGUAGE = PropertiesService.getScriptProperties().getProperty('language');
 
 /** file name for [your language].Dictionary */
 const FILE_NAME_DICTIONARY = `${LANGUAGE}.Dictionary`;
@@ -9,7 +9,7 @@ const FILE_NAME_GUIDES = `${LANGUAGE}.Guides`;
 /** message strings for web screens */ 
 const DisplayTexts = (LANGUAGE == 'ja') ? DisplayTexts_ja : DisplayTexts_en;
 
-const DICTIONARY_COLUMNS_PROPERTY = PropertiesService.getScriptProperties().getProperty('DICTIONARY_COLUMNS');
+const DICTIONARY_COLUMNS_PROPERTY = PropertiesService.getScriptProperties().getProperty('dictionaryColumns');
 if (!DICTIONARY_COLUMNS_PROPERTY) {
   throw Error('Script Property "DICTIONARY_COLUMNS" is not defined.');
 }
@@ -18,7 +18,7 @@ if (DICTIONARY_COLUMNS.length != 5) {
   throw Error(`The length of the list in "DICTIONARY_COLUMNS" is wrong: ${DICTIONARY_COLUMNS_PROPERTY}`);
 }
 
-const GUIDES_COLUMNS_PROPERTY = PropertiesService.getScriptProperties().getProperty('GUIDES_COLUMNS');
+const GUIDES_COLUMNS_PROPERTY = PropertiesService.getScriptProperties().getProperty('guidesColumns');
 if (!GUIDES_COLUMNS_PROPERTY) {
   throw Error('Script Property "GUIDES_COLUMNS" is not defined.');
 }
