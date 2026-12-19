@@ -43,22 +43,12 @@ function doGet(e){
     } else {
       htmlTemplate.numbered = false;
     }
-    if (e.parameter.provisional != undefined) {
-      htmlTemplate.provisional = e.parameter.provisional.toLowerCase() === 'true';
-    } else {
-      htmlTemplate.provisional = false;
-    }
     return htmlTemplate.evaluate().setTitle(DisplayTexts.TITLE);
   }
 
   function createCheckPage(e) {
     try {
       let htmlTemplate = HtmlService.createTemplateFromFile('html/check.html');
-      if (e.parameter.provisional != undefined) {
-        htmlTemplate.provisional = e.parameter.provisional.toLowerCase() === 'true';
-      } else {
-        htmlTemplate.provisional = false;
-      }
       return htmlTemplate.evaluate().setTitle(DisplayTexts.TITLE);
     } catch (exception) {
       console.error(exception);
