@@ -70,10 +70,21 @@ See [Creating a fine-grained personal access token](https://docs.github.com/auth
 ### 7. Configure script properties
 
 In Google Apps Script web editor, enter your project and press the edit icon (gear wheel), and add script properties.
+- `dictionaryColumns`: defines the column number of the dictionary sheet; 
+  1. line number
+  2. concept
+  3. original text
+  4. translated text
+  5. memo
 - `dictionarySheet`: sheet name for contents of dictionary file in your spreadsheet.
+- `guidesColumns`: defines the column number of the guides sheet; 
+  1. original text
+  2. translated text
+  3. memo
 - `gitRepo`: GitHub repository path.
 - `gitToken`: GitHub personal access token secret obtained in [6. Create Personal Access Token on GitHub](#6-create-personal-access-token-on-github)
 - `guidesSheet`: sheet name for contents of guides file in your spreadsheet.
+- `language`: target language code. ex. `ja`
 - `sheetID`: sheet ID of your spreadsheet. You can see it in URL of spreadsheet like below.<br>
 `https://docs.google.com/spreadsheets/d/[your sheet ID]/edit#gid=xxxxx`
 
