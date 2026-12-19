@@ -90,15 +90,7 @@ In Google Apps Script web editor, enter your project and press the edit icon (ge
 
 ![scriptProperties.png](scriptProperties.png)
 
-### 8. Tune scripts
-At least, you have to modify scripts/variables.js for translation filenames of your language.
-```JavaScript
-// file names
-const dictionaryFileName = 'ja.Dictionary';
-const guidesFileName = 'ja.Guides';
-```
-
-### 9. Deploy scripts as Web Service
+### 8. Deploy scripts as Web Service
 ```
 clasp push
 clasp deploy -d "deploy description" [your deploy id]
@@ -109,7 +101,7 @@ clasp deploy -d "deploy description" [your deploy id]
 > clasp redeploy -d "deploy description" [your deploy id]
 > ```
 
-### 10. Add embed links of the script to the spreadsheet
+### 9. Add embed links of the script to the spreadsheet
 - File downloader<br>
 `https://script.google.com/macros/s/[your deployment id/exec/download/[fileType]?provisional=false&numbered=false`<br>
 [fileType]: `dictionary` or `guides`<br>
