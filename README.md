@@ -5,10 +5,8 @@ This helps Google Spreadsheet workflow for Pathos NetHack Codec translators.
 
 ## Features
 - Generates Dictionary and Guides file and enables to download.
-- Generated files are selectable between fully modified translation,<br>
-  line number mode, or provisional mode.<br>
-  In line number mode, append line number for each translated word.<br>
-  In provisional mode, files are filled only when blank lines, not modified existing lines.
+- Generated files are selectable between normal and number mode.<br>
+  In line number mode, append line number for each translated word.
 - Checks duplicate translations within the same concepts.<br>
   AppearanceName and ItemName are judged as the same concepts.<br>
   ![duplicate check](duplicateCheck.png)
@@ -103,14 +101,12 @@ clasp deploy -d "deploy description" [your deploy id]
 
 ### 9. Add embed links of the script to the spreadsheet
 - File downloader<br>
-`https://script.google.com/macros/s/[your deployment id/exec/download/[fileType]?provisional=false&numbered=false`<br>
+`https://script.google.com/macros/s/[your deployment id/exec/download/[fileType]?numbered=false`<br>
 [fileType]: `dictionary` or `guides`<br>
-provisional: if true, check with provisional mode; the original words (column C) have priority. False if not specified.<br>
 numbered: if true, append line number to translated texts. Only for dictionary file. It is useful to confirm which line is used in the game. False if not specified.
 
 - Duplicate checker<br>
-`https://script.google.com/macros/s/[your deployment id]/exec/check?provisional=false`<br>
-provisional: if true, check with provisional mode; the original words (column C) have priority. False if not specified.
+`https://script.google.com/macros/s/[your deployment id]/exec/check`
 
 - File importer<br>
 `https://script.google.com/macros/s/[your deployment id]/exec/import`
