@@ -122,8 +122,7 @@ function loadFile(fileName, fileContents) {
       row: row,
       concept: sheetLine[SheetColumnIndexes.dictionary.CONCEPT],
       original: sheetLine[SheetColumnIndexes.dictionary.ORIGINAL],
-      translation: (sheetLine[SheetColumnIndexes.dictionary.TRANSLATION] == '' ? 
-        sheetLine[SheetColumnIndexes.dictionary.PROVISIONAL] : sheetLine[SheetColumnIndexes.dictionary.TRANSLATION])
+      translation: sheetLine[SheetColumnIndexes.dictionary.TRANSLATION]
     }
   }
 
@@ -142,8 +141,7 @@ function loadFile(fileName, fileContents) {
       mod: DisplayTexts.import.DEL,
       row: row,
       original: sheetLine[SheetColumnIndexes.guides.ORIGINAL],
-      translation: (sheetLine[SheetColumnIndexes.guides.translation] == '' ?
-        sheetLine[SheetColumnIndexes.guides.PROVISIONAL] : sheetLine[SheetColumnIndexes.guides.TRANSLATION])
+      translation: sheetLine[SheetColumnIndexes.guides.TRANSLATION]
     };
   }
 
@@ -188,14 +186,14 @@ function applyData(fileType, diffValues, epoch) {
       if (fileType == FileType.DICTIONARY) {
         values[SheetColumnIndexes.dictionary.CONCEPT] = diff.concept;
         values[SheetColumnIndexes.dictionary.ORIGINAL] = diff.original;
-        values[SheetColumnIndexes.dictionary.PROVISIONAL] = diff.translation;
+        values[SheetColumnIndexes.dictionary.TRANSLATION] = diff.translation;
         values[SheetColumnIndexes.dictionary.MEMO] = date;
         range.setValues([values]);
         range.getCell(1, SheetColumnIndexes.dictionary.LINE_NUMBER + 1).setFormula('=row() - 1');
         range.setBackground(null);
       } else {
         values[SheetColumnIndexes.guides.ORIGINAL] = diff.original;
-        values[SheetColumnIndexes.guides.PROVISIONAL] = diff.translation;
+        values[SheetColumnIndexes.guides.TRANSLATION] = diff.translation;
         values[SheetColumnIndexes.guides.MEMO] = date;
         range.setValues([values]);
         if (diff.original == '/') {

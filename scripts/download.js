@@ -2,27 +2,17 @@
  * generates download data
  * @param {number} fileType referred to FileType
  * @param {boolean} numbered 
- * @param {boolean} provisional 
  * @returns {string} contents for download data
  */ 
-function createCsvData(fileType, numbered, provisional) {
+function createCsvData(fileType, numbered) {
   console.log('fileType', fileType);
   console.log('numbered', numbered);
-  console.log('provisional', provisional);
   
   // choose function to generate data per line
   if (fileType == FileType.DICTIONARY) {
-    if (provisional) {
-      var buildFunction = buildDictionaryProvisional;
-    } else {
-      var buildFunction = buildDictionaryNormal;
-    }
+    var buildFunction = buildDictionaryNormal;
   } else if (fileType == FileType.GUIDES) {
-    if (provisional) {
-      var buildFunction = buildGuidesProvisional;
-    } else {
-      var buildFunction = buildGuidesNormal;
-    }
+    var buildFunction = buildGuidesNormal;
   } else {
     throw 'invalid file type: ' + fileType;
   }
@@ -46,14 +36,6 @@ function createCsvData(fileType, numbered, provisional) {
     }
   }
   
-  function buildDictionaryProvisional(inputArray, outputArray) {
-    if (inputArray[3] == '') {
-      outputArray.push(inputArray[1].concat(',', treatQuot(inputArray[2]), ',', treatQuot(inputArray[4].concat(numbered ? inputArray[0] : ''))));
-    } else {
-      outputArray.push(inputArray[1].concat(',', treatQuot(inputArray[2]), ',', treatQuot(inputArray[3].concat(numbered ? inputArray[0] : ''))));
-    }
-  }
-  
   function buildGuidesNormal(inputArray, outputArray) {
     if (inputArray[0] == '' || inputArray[0] == '/'){
       outputArray.push(inputArray[0]);
@@ -63,17 +45,7 @@ function createCsvData(fileType, numbered, provisional) {
       outputArray.push(inputArray[0].concat('; ', inputArray[2]));
     }
   }
-            
-  function buildGuidesProvisional(inputArray, outputArray) {
-    if (inputArray[0] == '' || inputArray[0] == '/'){
-      outputArray.push(inputArray[0]);
-    } else if (inputArray[1] == '') {
-      outputArray.push(inputArray[0].concat('; ', inputArray[2]));
-    } else {
-      outputArray.push(inputArray[0].concat('; ', inputArray[1]));
-    }
-  }
-            
+
   /**
    * replace '"' into '""' and enclose str in '""' if it includes ',' or '"'.
    * @param {string} str input string
@@ -91,9 +63,8 @@ function createCsvData(fileType, numbered, provisional) {
  * Get file name for download
  * @param {number} fileType referred to FileType map
  * @param {boolean} numbered 
- * @param {boolean} provisional 
  */
-function createDownloadFileName(fileType, numbered, provisional) {
+function createDownloadFileName(fileType, numbered) {
   if (fileType == FileType.DICTIONARY) {
     var fileName = FILE_NAME_DICTIONARY;
   } else if (fileType == FileType.GUIDES) {
@@ -101,7 +72,6 @@ function createDownloadFileName(fileType, numbered, provisional) {
   } else {
     throw 'invalid file type: ' + fileType;
   }
-  if (provisional) fileName += '_provisional';
   if (numbered) fileName += '_withnumber';
   return fileName;
 }

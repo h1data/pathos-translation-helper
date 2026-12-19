@@ -1,9 +1,8 @@
 /**
  * Output data duplicate lines in JSON
- * @param {boolean} provisional
  * @returns {string[][]} duplicates to display
  */
-function checkDuplicates(provisional) {
+function checkDuplicates() {
   console.log('checkDuplicates');
   /** table to convert above multiple concepts */
   const keyMap =
@@ -23,23 +22,9 @@ function checkDuplicates(provisional) {
     outputLine.push(line[SheetColumnIndexes.dictionary.LINE_NUMBER]);
     outputLine.push(line[SheetColumnIndexes.dictionary.CONCEPT]);
     outputLine.push(line[SheetColumnIndexes.dictionary.ORIGINAL]);
-    if (provisional) {  // provisional
-      if (line[SheetColumnIndexes.dictionary.PROVISIONAL] == '') {
-        outputLine.push(line[SheetColumnIndexes.dictionary.TRANSLATION]);
-        key += line[SheetColumnIndexes.dictionary.TRANSLATION];
-      } else {
-        outputLine.push(line[SheetColumnIndexes.dictionary.PROVISIONAL])
-        key += line[SheetColumnIndexes.dictionary.PROVISIONAL];
-      }
-    } else {  // normal
-      if (line[SheetColumnIndexes.dictionary.TRANSLATION] == '') {
-        outputLine.push(line[SheetColumnIndexes.dictionary.PROVISIONAL])
-        key += line[SheetColumnIndexes.dictionary.PROVISIONAL];
-      } else {
-        outputLine.push(line[SheetColumnIndexes.dictionary.TRANSLATION]);
-        key += line[SheetColumnIndexes.dictionary.TRANSLATION];
-      }
-    }
+    outputLine.push(line[SheetColumnIndexes.dictionary.TRANSLATION]);
+    key += line[SheetColumnIndexes.dictionary.TRANSLATION];
+
     midArray.push(outputLine);
     if (counts[key]) {
       counts[key]++;
